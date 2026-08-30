@@ -193,6 +193,46 @@ npx tsc --noEmit     # tipos
 
 ---
 
+## 6b. Gerando o HTML estático
+
+O projeto é Next.js, então **não existe um `.html` no código-fonte** — o HTML é
+gerado a partir dos componentes `.tsx`. Para obter os arquivos HTML de verdade:
+
+```bash
+npm run export      # gera a pasta /out com index.html + assets
+npm run preview     # serve /out em http://localhost:3000
+```
+
+O que sai:
+
+```
+out/
+├── index.html      ← a página inteira, ~255 KB de HTML já renderizado
+├── 404.html
+├── icon/           ← favicon gerado
+└── _next/          ← CSS, JS e fontes
+```
+
+Essa pasta é um site estático puro: sobe em Hostinger, cPanel, Netlify, Vercel,
+GitHub Pages, S3 — qualquer hospedagem, sem Node no servidor.
+
+> **Abrir o `index.html` com dois cliques não funciona.** Os assets usam caminho
+> absoluto (`/_next/...`), e no `file://` o navegador procura na raiz do disco:
+> a página abre sem CSS nem fonte. Use `npm run preview` para ver local, ou
+> suba a pasta para a hospedagem, onde `/` é a raiz do site e tudo resolve.
+
+Se preferir não usar o `serve`, qualquer servidor estático serve:
+
+```bash
+python3 -m http.server 3000 --directory out
+```
+
+O `npm run build` + `npm start` continuam funcionando como app Next.js normal —
+o modo estático só liga com a variável `STATIC_EXPORT=1`, que o script `export`
+já define.
+
+---
+
 ## 7. Estrutura
 
 ```
@@ -210,6 +250,8 @@ src/
 │   └── ui/             MediaSlot · VideoFrame · BuyButton · OrbitPanel
 │                       Reveal · RevealEngine · SectionHead · Tokenized
 └── app/                layout.tsx (fontes, SEO, JSON-LD) · page.tsx · globals.css · icon.tsx
+
+next.config.ts          alterna entre app Next.js e export estático
 ```
 
 ---
