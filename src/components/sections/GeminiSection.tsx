@@ -65,7 +65,7 @@ export function GeminiSection() {
           title={
             <>
               O modelo é o mesmo.{" "}
-              <span className="opacity-[0.55]">O que muda é onde ele entra.</span>
+              <span className="opacity-[0.55] sm:block">O que muda é onde ele entra.</span>
             </>
           }
           lede="Com o plano Pro você usa o Gemini 3.1 Pro com limites bem maiores que os da conta gratuita — e ele deixa de ser uma aba separada para virar parte das ferramentas que você já usa."

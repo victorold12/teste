@@ -52,7 +52,7 @@ export function NotebookSection() {
                     className="flex items-center justify-between border border-ink-text/18 bg-bone/60 px-4 py-3"
                     style={{ marginLeft: `${i * 12}px`, width: `calc(100% - ${i * 12}px)` }}
                   >
-                    <span className="t-label opacity-70">{s}</span>
+                    <span className="t-label opacity-65">{s}</span>
                     <span className="flex gap-1">
                       {[0, 1, 2].map((n) => (
                         <span key={n} className="h-px w-6 bg-ink-text/25" />
@@ -73,35 +73,54 @@ export function NotebookSection() {
             </p>
           </Reveal>
 
-          <div className="lg:col-span-7">
-            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              {uses.map((u, i) => (
-                <Reveal key={u.t} delay={i * 50}>
-                  <dt className="t-h3 text-[1.1rem] sm:text-[1.2rem]">{u.t}</dt>
-                  <dd className="t-small mt-2.5 max-w-[38ch] opacity-70">{u.d}</dd>
-                </Reveal>
-              ))}
-            </dl>
-
-            <Reveal delay={120}>
-              <div className="mt-11">
-                <div className="mb-3 flex flex-wrap items-end justify-between gap-4 border-b border-ink-text/14 pb-3">
-                  <p className="t-label opacity-65">Demonstração</p>
-                  {/* ONDE COLOCAR: /public/showcase/notebooklm/ */}
-                  <p className="t-label opacity-65">Caderno · Audio Overview</p>
-                </div>
-                <MediaSlot
-                  item={showcases.notebooklm[0]}
-                  label="Demonstração do Gemini Notebook"
-                  dropPath="/showcase/notebooklm/"
-                  ratio="16/9"
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="text-ink-text"
-                />
-              </div>
-            </Reveal>
-          </div>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7">
+            {uses.map((u, i) => (
+              <Reveal key={u.t} delay={i * 50}>
+                <dt className="t-h3 text-[1.1rem] sm:text-[1.2rem]">{u.t}</dt>
+                <dd className="t-small mt-2.5 max-w-[38ch] opacity-70">{u.d}</dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
+
+        {/* A demonstração ocupa a largura inteira: é o que o visitante quer ver. */}
+        <Reveal delay={80}>
+          <div className="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-8">
+              <div className="mb-3 flex flex-wrap items-end justify-between gap-4 border-b border-ink-text/14 pb-3">
+                <p className="t-label opacity-65">Demonstração</p>
+                {/* ONDE COLOCAR: /public/showcase/notebooklm/ */}
+                <p className="t-label opacity-65">Caderno · Audio Overview</p>
+              </div>
+              <MediaSlot
+                item={showcases.notebooklm[0]}
+                label="Demonstração do Gemini Notebook"
+                dropPath="/showcase/notebooklm/"
+                ratio="16/9"
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="text-ink-text"
+              />
+            </div>
+
+            <div className="lg:col-span-4 lg:pt-12">
+              <p className="t-body max-w-[34ch] opacity-70">
+                O caderno guarda as fontes; a conversa acontece em cima delas. É a
+                diferença entre perguntar para um assistente genérico e perguntar
+                para o seu próprio material.
+              </p>
+              <dl className="mt-8 space-y-4 border-t border-ink-text/16 pt-6">
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="t-label shrink-0 opacity-65">Fontes por caderno</dt>
+                  <dd className="t-small text-right">muito acima do gratuito</dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="t-label shrink-0 opacity-65">Modelo</dt>
+                  <dd className="t-small text-right">Gemini 3.1 Pro, só no Pro e no Ultra</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

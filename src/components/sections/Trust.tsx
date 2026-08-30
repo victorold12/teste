@@ -78,7 +78,7 @@ export function Trust() {
             ) : null}
 
             <Reveal delay={360}>
-              <p className="t-small mt-9 max-w-[70ch] opacity-65">{disclaimer}</p>
+              <p className="t-small mt-9 max-w-[70ch] opacity-70">{disclaimer}</p>
             </Reveal>
           </div>
         </div>

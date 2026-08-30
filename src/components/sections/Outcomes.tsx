@@ -13,7 +13,7 @@ export function Outcomes() {
           title={
             <>
               Não compre pela lista de ferramentas.{" "}
-              <span className="opacity-[0.55]">Compre pelo que elas fazem.</span>
+              <span className="opacity-[0.55] sm:block">Compre pelo que elas fazem.</span>
             </>
           }
           align="wide"
