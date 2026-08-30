@@ -14,6 +14,9 @@ const nextConfig: NextConfig = isStatic
       // o otimizador de imagem do Next precisa de servidor; no export ele sai
       images: { unoptimized: true },
       trailingSlash: true,
+      // caminhos relativos: assim a pasta abre direto pelo file://,
+      // sem precisar de servidor, e também funciona em subpasta na hospedagem
+      assetPrefix: ".",
     }
   : {};
 

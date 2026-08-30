@@ -56,6 +56,8 @@ export const metadata: Metadata = {
     siteName: offerConfig.brandName,
   },
   twitter: { card: "summary_large_image", title, description },
+  // caminho relativo para o favicon funcionar também em deploy de subpasta
+  icons: { icon: "./icon.png" },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };

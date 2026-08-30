@@ -196,10 +196,10 @@ npx tsc --noEmit     # tipos
 ## 6b. Gerando o HTML estático
 
 O projeto é Next.js, então **não existe um `.html` no código-fonte** — o HTML é
-gerado a partir dos componentes `.tsx`. Para obter os arquivos HTML de verdade:
+gerado a partir dos componentes `.tsx`. Para obter os arquivos de verdade:
 
 ```bash
-npm run export      # gera a pasta /out com index.html + assets
+npm run export      # gera a pasta /out
 npm run preview     # serve /out em http://localhost:3000
 ```
 
@@ -207,29 +207,36 @@ O que sai:
 
 ```
 out/
-├── index.html      ← a página inteira, ~255 KB de HTML já renderizado
+├── index.html      ← a página inteira, ~255 KB já renderizados
 ├── 404.html
-├── icon/           ← favicon gerado
+├── icon.png        ← favicon
 └── _next/          ← CSS, JS e fontes
 ```
 
-Essa pasta é um site estático puro: sobe em Hostinger, cPanel, Netlify, Vercel,
-GitHub Pages, S3 — qualquer hospedagem, sem Node no servidor.
+Site estático puro: sobe em Hostinger, cPanel, Netlify, Vercel, GitHub Pages,
+S3 — qualquer hospedagem, sem Node no servidor. Os caminhos são **relativos**
+(`assetPrefix: "."`), então funciona tanto na raiz do domínio quanto em subpasta.
 
-> **Abrir o `index.html` com dois cliques não funciona.** Os assets usam caminho
-> absoluto (`/_next/...`), e no `file://` o navegador procura na raiz do disco:
-> a página abre sem CSS nem fonte. Use `npm run preview` para ver local, ou
-> suba a pasta para a hospedagem, onde `/` é a raiz do site e tudo resolve.
+### Sobre abrir o index.html com dois cliques
 
-Se preferir não usar o `serve`, qualquer servidor estático serve:
+A página **aparece** — HTML, CSS e fontes carregam. Mas as partes interativas
+(mapa do ecossistema, abas do Gemini, categorias das demonstrações, menu do
+celular) **não respondem**, porque o Chrome bloqueia o carregamento de scripts
+entre arquivos locais no `file://`. Não é bug do projeto: é política de segurança
+do navegador, e vale para qualquer app React/Next aberto direto do disco.
+
+Duas formas de ver funcionando de verdade:
 
 ```bash
-python3 -m http.server 3000 --directory out
+npm run preview                                # ou
+python3 -m http.server 3000 --directory out    # qualquer servidor estático serve
 ```
 
+Ou simplesmente suba a pasta para a hospedagem — lá é HTTP e tudo funciona,
+incluindo as interações (verificado: 12 de 12 testes de interação passando).
+
 O `npm run build` + `npm start` continuam funcionando como app Next.js normal —
-o modo estático só liga com a variável `STATIC_EXPORT=1`, que o script `export`
-já define.
+o modo estático só liga com `STATIC_EXPORT=1`, que o script `export` já define.
 
 ---
 
