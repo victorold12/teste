@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DIREÇÃO DE ARTE — "Instrumento"
+   Papel (bone) para o corpo editorial, tinta (ink) para os momentos
+   cinematográficos. As cores do Google entram como marcas de precisão,
+   nunca como gradiente de fundo.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Superfícies */
+  --color-ink: #0b0c0e;
+  --color-ink-2: #131519;
+  --color-ink-3: #1c1f25;
+  --color-bone: #f3f0ea;
+  --color-bone-2: #e9e5dc;
+  --color-bone-3: #ddd8cd;
+
+  /* Texto */
+  --color-ink-text: #15171b;
+  --color-ink-muted: #5c6068;
+  --color-ink-faint: #63666d;
+  --color-bone-text: #f3f0ea;
+  --color-bone-muted: #9ba0a9;
+  --color-bone-faint: #767b84;
+
+  /* Marcas de precisão */
+  --color-signal: #1a6dff;
+  --color-signal-soft: #4d8cff;
+  --color-amber: #d99524;
+  --color-mark-blue: #4285f4;
+  --color-mark-red: #ea4335;
+  --color-mark-yellow: #fbbc05;
+  --color-mark-green: #34a853;
+
+  /* Tipografia */
+  --font-display: var(--font-bricolage), "Helvetica Neue", sans-serif;
+  --font-sans: var(--font-instrument-sans), "Helvetica Neue", sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Curvas — fortes, não as nativas do CSS */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --breakpoint-3xl: 1800px;
+}
+
+@layer base {
+  :root {
+    --hair: color-mix(in oklab, var(--color-ink-text) 14%, transparent);
+    --hair-dark: color-mix(in oklab, var(--color-bone-text) 14%, transparent);
+    --gutter: clamp(1.25rem, 5vw, 4.5rem);
+    --shell: 1440px;
+    color-scheme: light;
+  }
+
+  /* Em monitores grandes a medida abre um pouco: a página não pode ficar
+     ilhada no meio de um campo vazio. */
+  @media (min-width: 1800px) {
+    :root {
+      --shell: 1620px;
+      --gutter: 5rem;
+    }
+  }
+
+  * { min-width: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    /* compensa o header fixo ao pular por âncora */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-bone);
+    color: var(--color-ink-text);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-ink-text);
+    color: var(--color-bone);
+  }
+
+  /* Foco visível e consistente em toda a página */
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-ink :focus-visible { outline-color: var(--color-signal-soft); }
+}
+
+@layer components {
+  /* ── Escala tipográfica fluida ──────────────────────────────────────────── */
+
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.35rem, 5.35vw, 5.6rem);
+    line-height: 0.99;
+    letter-spacing: -0.034em;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.85rem, 3.5vw, 3.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+    line-height: 1.12;
+    letter-spacing: -0.024em;
+  }
+  .t-lead {
+    font-size: clamp(1.05rem, 1.55vw, 1.3rem);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+  }
+  .t-body { font-size: 1rem; line-height: 1.62; letter-spacing: -0.008em; }
+  .t-small { font-size: 0.875rem; line-height: 1.55; letter-spacing: -0.004em; }
+
+  /* Rótulo técnico — a "voz" do instrumento */
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Palavra em serifa dentro de um título. Usada com parcimônia. */
+  .t-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Estrutura ──────────────────────────────────────────────────────────── */
+
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .hair { border-color: var(--hair); }
+  .on-ink .hair { border-color: var(--hair-dark); }
+
+  .section { padding-block: clamp(4.5rem, 9vw, 9rem); }
+  .section-tight { padding-block: clamp(3.25rem, 6vw, 6rem); }
+
+  /* Fundo escuro: grão fino + luz fria, sem glassmorphism */
+  .on-ink {
+    background-color: var(--color-ink);
+    color: var(--color-bone-text);
+    position: relative;
+    isolation: isolate;
+  }
+  .on-ink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* isolation: isolate no pai faz o -1 pintar acima do fundo e abaixo do conteúdo,
+       sem precisar mexer no position dos filhos. */
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.32;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  /* Barra fixa e outras superfícies que não devem receber o grão. */
+  .on-ink.no-grain::after { content: none; }
+
+  /* ── Revelação no scroll ────────────────────────────────────────────────── */
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 620ms var(--ease-out-strong),
+      transform 620ms var(--ease-out-strong);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal][data-shown="true"] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  /* ── Botões ─────────────────────────────────────────────────────────────── */
+
+  .btn {
+    --btn-bg: var(--color-ink-text);
+    --btn-fg: var(--color-bone);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.6rem;
+    min-height: 3rem;
+    border-radius: 5px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-align: center;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-out-strong),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+  .btn:active { transform: scale(0.975); }
+  .btn-lg { padding: 1.15rem 2rem; min-height: 3.5rem; font-size: 1.02rem; }
+  .btn-ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-ink-text);
+    border-color: var(--hair);
+  }
+  .on-ink .btn { --btn-bg: var(--color-bone); --btn-fg: var(--color-ink); }
+  .on-ink .btn-ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-bone-text);
+    border-color: var(--hair-dark);
+  }
+  .btn[aria-disabled="true"] { cursor: default; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not([aria-disabled="true"]):hover { background: var(--color-signal); color: #fff; }
+    .btn-ghost:not([aria-disabled="true"]):hover {
+      background: color-mix(in oklab, var(--color-ink-text) 6%, transparent);
+      color: var(--color-ink-text);
+      border-color: color-mix(in oklab, var(--color-ink-text) 30%, transparent);
+    }
+    .on-ink .btn-ghost:not([aria-disabled="true"]):hover {
+      background: color-mix(in oklab, var(--color-bone-text) 8%, transparent);
+      color: var(--color-bone-text);
+      border-color: color-mix(in oklab, var(--color-bone-text) 32%, transparent);
+    }
+  }
+
+  /* ── Placeholder de mídia — faz parte do design, não é erro ─────────────── */
+
+  .slot {
+    position: relative;
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0 11px,
+        color-mix(in oklab, currentColor 7%, transparent) 11px 12px
+      );
+    border: 1px solid currentColor;
+    border-color: color-mix(in oklab, currentColor 22%, transparent);
+  }
+  .slot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      120% 90% at 50% 0%,
+      color-mix(in oklab, currentColor 9%, transparent),
+      transparent 62%
+    );
+  }
+  /* cantos de enquadramento, como marcação de câmera */
+  .slot-corner {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border: 1px solid color-mix(in oklab, currentColor 42%, transparent);
+  }
+
+  .scan {
+    animation: scan 5.5s var(--ease-in-out-strong) infinite;
+  }
+  @keyframes scan {
+    0%, 100% { transform: translateY(-42%); opacity: 0; }
+    38%      { opacity: 1; }
+    62%      { opacity: 1; }
+    50%      { transform: translateY(42%); }
+  }
+
+  .orbit-sweep { animation: spin 44s linear infinite; transform-origin: 50% 50%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .pulse-dot { animation: pulse 3.4s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.35; }
+    50%      { opacity: 1; }
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 58s linear infinite;
+  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Barra de rolagem discreta nos carrosséis */
+  .rail {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+}
+
+/* ── Movimento reduzido ─────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+  .scan, .orbit-sweep, .pulse-dot, .marquee-track { animation: none !important; }
+  .btn:active { transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Troca de conteúdo no painel do ecossistema: leve, curta, sem deslocamento. */
+@keyframes fadeSwap {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
